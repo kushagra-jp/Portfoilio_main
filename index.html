@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushagra Jain | Software Developer & Co-Founder</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration with Vibrant Custom Tokens & Animations -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'blob': 'blob 9s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -40px) scale(1.12)' },
+              '66%': { transform: 'translate(-25px, 25px) scale(0.92)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Theme-driven CSS Variables for Vibrant Accent Switching */
+    :root {
+      --accent-1: #7c3aed; /* Violet */
+      --accent-2: #06b6d4; /* Cyan */
+      --accent-3: #ec4899; /* Pink */
+      --accent-glow: rgba(124, 58, 237, 0.35);
+    }
+
+    [data-accent="cyber"] {
+      --accent-1: #7c3aed;
+      --accent-2: #06b6d4;
+      --accent-3: #ec4899;
+      --accent-glow: rgba(124, 58, 237, 0.35);
+    }
+
+    [data-accent="sunset"] {
+      --accent-1: #f97316;
+      --accent-2: #ec4899;
+      --accent-3: #eab308;
+      --accent-glow: rgba(249, 115, 22, 0.35);
+    }
+
+    [data-accent="emerald"] {
+      --accent-1: #10b981;
+      --accent-2: #06b6d4;
+      --accent-3: #6366f1;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+    }
+
+    .accent-gradient {
+      background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+    }
+
+    .accent-text {
+      background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .accent-border {
+      border-color: var(--accent-1);
+    }
+
+    .accent-shadow {
+      box-shadow: 0 10px 35px -10px var(--accent-glow);
+    }
+
+    .animation-delay-2000 { animation-delay: 2s; }
+    .animation-delay-4000 { animation-delay: 4s; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+      border-radius: 9999px;
+    }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print styling for Resume Snapshot Modal */
+    @media print {
+      body * { visibility: hidden; }
+      #resumePrintArea, #resumePrintArea * { visibility: visible; }
+      #resumePrintArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-accent="cyber" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-fuchsia-500 selection:text-white overflow-x-hidden transition-colors duration-300">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-1 z-50 bg-transparent pointer-events-none">
+    <div id="scrollProgress" class="h-full w-0 accent-gradient transition-all duration-100 rounded-r-full"></div>
+  </div>
+
+  <!-- Ambient Animated Background Blobs -->
+  <div class="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-violet-500/20 dark:bg-violet-600/20 blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-cyan-400/20 dark:bg-cyan-500/15 blur-3xl animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-pink-500/20 dark:bg-fuchsia-600/15 blur-3xl animate-blob animation-delay-4000"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="fixed top-3 left-0 right-0 z-40 px-4 sm:px-6">
+    <nav class="max-w-7xl mx-auto rounded-2xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-900/5 dark:shadow-black/30 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl accent-gradient flex items-center justify-center text-white font-black text-lg shadow-md group-hover:scale-105 transition-transform">
+          KJ
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold tracking-tight text-slate-900 dark:text-white block text-sm sm:text-base">Kushagra Jain</span>
+          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">CS Undergrad &bull; Founder</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#home" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">Home</a>
+        <a href="#skills" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">Skills</a>
+        <a href="#experience" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">Experience</a>
+        <a href="#projects" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">Projects</a>
+        <a href="#achievements" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">Achievements</a>
+        <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all">Contact</a>
+      </div>
+
+      <!-- Interactive Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Command Palette Button -->
+        <button id="cmdOpenBtn" type="button" title="Quick Command Palette (Ctrl+K)" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-violet-500 transition-all">
+          <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+          <span>Explore</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-[10px] border border-slate-200 dark:border-slate-700">⌘K</kbd>
+        </button>
+
+        <!-- Accent Vibe Switcher -->
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" title="Switch Vibrant Color Palette">
+          <button type="button" data-set-accent="cyber" aria-label="Cyber Violet Accent" class="accent-dot w-5 h-5 rounded-lg bg-gradient-to-tr from-violet-600 via-cyan-400 to-pink-500 ring-2 ring-offset-1 ring-offset-slate-100 dark:ring-offset-slate-800 ring-violet-500 transition-transform hover:scale-110"></button>
+          <button type="button" data-set-accent="sunset" aria-label="Sunset Coral Accent" class="accent-dot w-5 h-5 rounded-lg bg-gradient-to-tr from-orange-500 via-pink-500 to-amber-400 transition-transform hover:scale-110 opacity-70 hover:opacity-100"></button>
+          <button type="button" data-set-accent="emerald" aria-label="Emerald Aurora Accent" class="accent-dot w-5 h-5 rounded-lg bg-gradient-to-tr from-emerald-500 via-cyan-400 to-indigo-500 transition-transform hover:scale-110 opacity-70 hover:opacity-100"></button>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggle" type="button" aria-label="Toggle Dark and Light Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-amber-500 dark:text-cyan-300 hover:scale-105 active:scale-95 transition-all">
+          <i id="themeIcon" class="fa-solid fa-sun text-base"></i>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-center">Home</a>
+        <a href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-center">Skills</a>
+        <a href="#experience" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-center">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-center">Projects</a>
+        <a href="#achievements" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-center">Achievements</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-center">Contact</a>
+      </div>
+      <button id="mobileResumeBtn" type="button" class="w-full py-3 rounded-xl accent-gradient text-white font-semibold text-sm shadow-md">
+        <i class="fa-solid fa-file-lines mr-2"></i>View Printable Resume
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
+    <!-- Interactive Particle Network Canvas -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full -z-10 pointer-events-auto opacity-80 dark:opacity-90"></canvas>
+
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <!-- Left Column: Intro & CTAs -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-sm text-xs sm:text-sm font-medium">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span class="text-slate-700 dark:text-slate-200">Open to SWE, Backend &amp; Product Engineering Roles</span>
+          <span class="hidden sm:inline text-slate-400">|</span>
+          <span class="hidden sm:inline text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-pink-500"></i>Jaipur, India</span>
+        </div>
+
+        <!-- Headline -->
+        <div class="space-y-3">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-slate-900 dark:text-white">
+            Hi, I'm <span class="accent-text">Kushagra Jain</span>
+          </h1>
+          <div class="text-lg sm:text-2xl font-bold text-slate-700 dark:text-slate-300 flex items-center flex-wrap gap-2 min-h-[2.2rem]">
+            <span class="font-mono text-sm sm:text-base px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-violet-600 dark:text-cyan-400">&gt;_</span>
+            <span id="typewriterText" class="tracking-tight"></span>
+            <span class="w-0.5 h-6 bg-pink-500 animate-pulse inline-block"></span>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+          Computer Science undergraduate at <span class="font-semibold text-slate-900 dark:text-white">JECRC University (2023–2027)</span> blending hands-on backend engineering in <span class="font-semibold text-violet-600 dark:text-cyan-400">Python &amp; Flask</span> with entrepreneurial execution as <span class="font-semibold text-pink-600 dark:text-pink-400">Co-Founder of Plannygo</span>. Passionate about turning resilient architectures into high-impact products.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projects" class="px-6 py-3.5 rounded-2xl accent-gradient text-white font-semibold text-sm sm:text-base shadow-lg accent-shadow hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2">
+            <i class="fa-solid fa-flask"></i>
+            <span>Try Live Voting Demo</span>
+          </a>
+          <button id="openResumeBtn" type="button" class="px-6 py-3.5 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white font-semibold text-sm sm:text-base hover:border-violet-500 hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2">
+            <i class="fa-solid fa-file-arrow-down text-violet-500 dark:text-cyan-400"></i>
+            <span>Resume Snapshot</span>
+          </button>
+          <a href="https://www.linkedin.com/in/kushagra-jain-474978270/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-300 dark:border-slate-700 flex items-center justify-center text-blue-600 dark:text-blue-400 hover:scale-110 transition-transform" title="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          </a>
+          <button type="button" onclick="copyText('jainkushagra279@gmail.com', 'Email address')" class="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-300 dark:border-slate-700 flex items-center justify-center text-pink-600 dark:text-pink-400 hover:scale-110 transition-transform" title="Copy Email Address">
+            <i class="fa-solid fa-envelope text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Quick Impact Stats Strip -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-xl">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-violet-500/60 transition-colors">
+            <div class="text-xl sm:text-2xl font-black accent-text counter" data-target="5000" data-suffix="+">0</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 font-medium">Students Reached (IIT-B)</div>
+          </div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/60 transition-colors">
+            <div class="text-xl sm:text-2xl font-black accent-text">Top 30</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 font-medium">Smart India Hackathon '24</div>
+          </div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-pink-500/60 transition-colors">
+            <div class="text-xl sm:text-2xl font-black accent-text counter" data-target="3" data-suffix=" Langs">0</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 font-medium">EN &bull; HI &bull; FR (DELF A2)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Developer CLI Terminal -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-slate-900/95 dark:bg-slate-900/90 text-slate-100 border border-slate-700/80 shadow-2xl accent-shadow overflow-hidden backdrop-blur-xl">
+          <!-- Terminal Header -->
+          <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span class="ml-2 text-xs font-mono text-slate-400">kushagra@jaipur:~/portfolio</span>
+            </div>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">interactive</span>
+          </div>
+
+          <!-- Quick Command Chips -->
+          <div class="px-4 py-2.5 bg-slate-950/60 border-b border-slate-800 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-mono text-slate-500 self-center mr-1">Try:</span>
+            <button type="button" data-cmd="about" class="term-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600 text-[11px] font-mono text-cyan-300 hover:text-white transition-colors">about</button>
+            <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600 text-[11px] font-mono text-cyan-300 hover:text-white transition-colors">skills</button>
+            <button type="button" data-cmd="plannygo" class="term-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600 text-[11px] font-mono text-cyan-300 hover:text-white transition-colors">plannygo</button>
+            <button type="button" data-cmd="certs" class="term-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600 text-[11px] font-mono text-cyan-300 hover:text-white transition-colors">certs</button>
+            <button type="button" data-cmd="languages" class="term-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-violet-600 text-[11px] font-mono text-cyan-300 hover:text-white transition-colors">languages</button>
+            <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-pink-600 text-[11px] font-mono text-pink-300 hover:text-white transition-colors">help</button>
+          </div>
+
+          <!-- Terminal Output Console -->
+          <div id="terminalOutput" class="p-4 h-72 sm:h-80 overflow-y-auto font-mono text-xs sm:text-[13px] space-y-2.5 leading-relaxed">
+            <div class="text-emerald-400">Welcome to KushagraOS v2.6 — Interactive Resume Shell</div>
+            <div class="text-slate-400">Type a command below or click any quick chip above. Type <span class="text-amber-300">help</span> to see all commands.</div>
+            <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/70 text-slate-300">
+              <span class="text-pink-400">const</span> <span class="text-cyan-300">kushagra</span> = {<br/>
+              &nbsp;&nbsp;degree: <span class="text-amber-300">"B.Tech CSE @ JECRC University ('27)"</span>,<br/>
+              &nbsp;&nbsp;role: <span class="text-amber-300">"Co-Founder @ Plannygo &amp; Backend Dev"</span>,<br/>
+              &nbsp;&nbsp;stack: [<span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"Flask"</span>, <span class="text-emerald-300">"SQL"</span>, <span class="text-emerald-300">"Java"</span>, <span class="text-emerald-300">"C++"</span>]<br/>
+              };
+            </div>
+          </div>
+
+          <!-- Terminal Input Line -->
+          <form id="terminalForm" class="px-4 py-3 bg-slate-950/90 border-t border-slate-800 flex items-center gap-2">
+            <span class="font-mono text-xs sm:text-sm text-fuchsia-400 font-bold select-none">$</span>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type command (e.g., skills, contact, theme)..." class="w-full bg-transparent text-slate-100 placeholder-slate-500 font-mono text-xs sm:text-sm focus:outline-none" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg accent-gradient text-white text-xs font-semibold hover:opacity-90 transition-opacity">Run</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION & SKILLS MATRIX ==================== -->
+  <section id="skills" class="py-20 px-4 sm:px-6 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-violet-500/10 text-violet-600 dark:text-cyan-400 border border-violet-500/20">
+            <i class="fa-solid fa-microchip"></i> ARSENAL &amp; ACADEMICS
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+            Interactive <span class="accent-text">Skill Matrix</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-xl">
+            Filter by category, search any technology, or click a skill pill to inspect how I apply it across software engineering and startup leadership.
+          </p>
+        </div>
+
+        <!-- Education Spotlight Pill -->
+        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl accent-gradient flex items-center justify-center text-white text-xl shrink-0 shadow-md">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <div class="text-xs font-mono text-violet-600 dark:text-cyan-400 font-semibold">2023 – 2027</div>
+            <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">B.Tech in Computer Science &amp; Engg.</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">JECRC University, Jaipur</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & Live Search -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 reveal">
+        <div id="skillFilterBar" class="flex flex-wrap gap-2">
+          <button type="button" data-skill-cat="all" class="skill-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-gradient text-white shadow-md transition-all">All Skills</button>
+          <button type="button" data-skill-cat="languages" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-500 transition-all">Programming</button>
+          <button type="button" data-skill-cat="web" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-500 transition-all">Web &amp; Databases</button>
+          <button type="button" data-skill-cat="core" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-500 transition-all">Core CS</button>
+          <button type="button" data-skill-cat="tools" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-500 transition-all">Tools</button>
+          <button type="button" data-skill-cat="soft" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-500 transition-all">Leadership &amp; Soft</button>
+        </div>
+
+        <div class="relative min-w-[240px]">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input id="skillSearchInput" type="text" placeholder="Search skills (e.g., Flask, DSA)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all" />
+        </div>
+      </div>
+
+      <!-- Interactive Skill Cards + Inspector Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
+        <div id="skillsGrid" class="lg:col-span-8 flex flex-wrap gap-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Live Skill Context Inspector -->
+        <div class="lg:col-span-4 p-6 rounded-3xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Skill Inspector</span>
+            <span id="inspectorBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-violet-500/15 text-violet-600 dark:text-cyan-400">Backend</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="inspectorIcon" class="w-12 h-12 rounded-2xl accent-gradient flex items-center justify-center text-white text-xl shadow-md">
+              <i class="fa-brands fa-python"></i>
+            </div>
+            <div>
+              <h3 id="inspectorTitle" class="text-xl font-extrabold text-slate-900 dark:text-white">Python</h3>
+              <p id="inspectorCategory" class="text-xs text-slate-500 dark:text-slate-400">Programming Languages</p>
+            </div>
+          </div>
+          <p id="inspectorDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Primary backend engineering language used for Flask web apps, REST API workflows, authentication systems, and problem-solving in Data Structures &amp; Algorithms.
+          </p>
+          <!-- Proficiency Visual Meter -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-500 dark:text-slate-400">Hands-on Readiness</span>
+              <span id="inspectorLevelText" class="text-violet-600 dark:text-cyan-400">90%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="inspectorBar" class="h-full rounded-full accent-gradient transition-all duration-500" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">Applied In:</div>
+            <div id="inspectorApplied" class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">Online Voting System</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">LeetCode &amp; DSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spoken Languages Interactive Strip -->
+      <div class="p-6 rounded-3xl bg-gradient-to-r from-violet-600/10 via-cyan-500/10 to-pink-500/10 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-pink-500 text-lg shadow-sm">
+            <i class="fa-solid fa-earth-asia"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 dark:text-white">Multilingual Communication</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Confident public speaker, anchor, and cross-cultural communicator.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold shadow-sm">🇬🇧 English <span class="text-xs font-normal text-slate-500">(Fluent)</span></span>
+          <span class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold shadow-sm">🇮🇳 Hindi <span class="text-xs font-normal text-slate-500">(Native)</span></span>
+          <span class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-violet-400/50 text-sm font-semibold shadow-sm">🇫🇷 French <span class="text-xs font-mono text-violet-600 dark:text-cyan-400">(DELF A2)</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE EXPERIENCE TIMELINE ==================== -->
+  <section id="experience" class="py-20 px-4 sm:px-6 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto space-y-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20">
+            <i class="fa-solid fa-rocket"></i> JOURNEY &amp; LEADERSHIP
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+            Entrepreneurial &amp; <span class="accent-text">Ecosystem Impact</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-xl">
+            Building ventures, driving 5,000+ student outreach campaigns, and strengthening university startup incubation. Click any role to expand impact highlights.
+          </p>
+        </div>
+
+        <!-- Experience Role Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-exp-filter="all" class="exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-gradient text-white shadow-md">All Roles</button>
+          <button type="button" data-exp-filter="startup" class="exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Startup</button>
+          <button type="button" data-exp-filter="ecosystem" class="exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Campus &amp; Incubation</button>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline Cards -->
+      <div id="experienceList" class="space-y-6 relative">
+        <!-- Vertical Gradient Line (Desktop) -->
+        <div class="hidden md:block absolute left-8 top-6 bottom-6 w-0.5 accent-gradient opacity-40"></div>
+
+        <!-- Experience 1: Plannygo -->
+        <article data-exp-type="startup" class="exp-card reveal md:pl-20 relative">
+          <div class="hidden md:flex absolute left-3.5 top-7 w-9 h-9 rounded-xl accent-gradient items-center justify-center text-white shadow-lg z-10">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg hover:border-violet-500/60 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">2023 – Present</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/15 text-violet-600 dark:text-violet-300">JIC Accelerator Selected</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Co-Founder — <span class="accent-text">Plannygo</span></h3>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Digital Event Service Company</p>
+              </div>
+              <button type="button" class="toggle-exp-btn self-start sm:self-center px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-violet-500 hover:text-white transition-colors">
+                <span>Hide Details</span> <i class="fa-solid fa-chevron-up ml-1 transition-transform"></i>
+              </button>
+            </div>
+
+            <div class="exp-details mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                  <i class="fa-solid fa-check-circle text-violet-500 mt-1 shrink-0"></i>
+                  <span>Co-founded Plannygo and led strategic initiatives across business development, marketing, operations, partnerships, customer engagement, and product growth.</span>
+                </div>
+                <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                  <i class="fa-solid fa-check-circle text-cyan-500 mt-1 shrink-0"></i>
+                  <span>Built strong relationships with vendors, clients, and ecosystem partners to strengthen service delivery and support business expansion.</span>
+                </div>
+                <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                  <i class="fa-solid fa-check-circle text-pink-500 mt-1 shrink-0"></i>
+                  <span>Executed marketing campaigns and outreach initiatives that significantly improved brand visibility and customer acquisition.</span>
+                </div>
+                <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                  <i class="fa-solid fa-check-circle text-amber-500 mt-1 shrink-0"></i>
+                  <span>Collaborated with cross-functional teams to elevate customer experience, operational efficiency, and represented Plannygo across startup ecosystem events.</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-medium">Business Development</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-medium">Product Growth</span>
+                <span class="px-3 py-1 rounded-lg bg-pink-500/10 text-pink-700 dark:text-pink-300 text-xs font-medium">Strategic Partnerships</span>
+                <span class="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-medium">Operations</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Experience 2: E-Cell IIT Bombay -->
+        <article data-exp-type="ecosystem" class="exp-card reveal md:pl-20 relative">
+          <div class="hidden md:flex absolute left-3.5 top-7 w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 items-center justify-center text-white shadow-lg z-10">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg hover:border-cyan-500/60 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">Jul 2024 – Dec 2024</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">5,000+ Student Reach</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Strategic Campus Lead — <span class="text-cyan-600 dark:text-cyan-400">E-Cell, IIT Bombay</span></h3>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">National Entrepreneurship Outreach</p>
+              </div>
+              <button type="button" class="toggle-exp-btn self-start sm:self-center px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-cyan-500 hover:text-white transition-colors">
+                <span>Hide Details</span> <i class="fa-solid fa-chevron-up ml-1 transition-transform"></i>
+              </button>
+            </div>
+
+            <div class="exp-details mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Executed high-impact outreach campaigns for flagship IIT Bombay entrepreneurship summits, serving as the strategic campus liaison representing and engaging a student body of <strong class="text-slate-900 dark:text-white">5,000+ students</strong>.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-medium">Campus Outreach</span>
+                <span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs font-medium">Stakeholder Liaison</span>
+                <span class="px-3 py-1 rounded-lg bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-medium">Summit Marketing</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Experience 3: JIC Core Team -->
+        <article data-exp-type="ecosystem" class="exp-card reveal md:pl-20 relative">
+          <div class="hidden md:flex absolute left-3.5 top-7 w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-500 items-center justify-center text-white shadow-lg z-10">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg hover:border-pink-500/60 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-pink-500/15 text-pink-600 dark:text-pink-300">2023 – Present</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Core Leadership</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">JIC Core Team — <span class="text-pink-600 dark:text-pink-400">JECRC Incubation Centre</span></h3>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">University Startup &amp; Innovation Ecosystem</p>
+              </div>
+              <button type="button" class="toggle-exp-btn self-start sm:self-center px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-pink-500 hover:text-white transition-colors">
+                <span>Hide Details</span> <i class="fa-solid fa-chevron-up ml-1 transition-transform"></i>
+              </button>
+            </div>
+
+            <div class="exp-details mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                  <i class="fa-solid fa-check-circle text-pink-500 mt-1 shrink-0"></i>
+                  <span>Coordinated outreach initiatives and supported incubation activities by engaging students, startups, mentors, and ecosystem partners.</span>
+                </div>
+                <div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                  <i class="fa-solid fa-check-circle text-violet-500 mt-1 shrink-0"></i>
+                  <span>Contributed to planning and executing the Entrepreneurship Development Programme (EDP), startup workshops, and networking sessions.</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-pink-500/10 text-pink-700 dark:text-pink-300 text-xs font-medium">EDP Planning</span>
+                <span class="px-3 py-1 rounded-lg bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-medium">Startup Workshops</span>
+                <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-medium">Mentor Engagement</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PROJECTS & LIVE SANDBOX ==================== -->
+  <section id="projects" class="py-20 px-4 sm:px-6 relative">
+    <div class="max-w-7xl mx-auto space-y-12">
+      <div class="space-y-2 reveal">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+          <i class="fa-solid fa-code"></i> INTERACTIVE PROJECT LAB
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+          Featured Work &amp; <span class="accent-text">Live Interactive Demo</span>
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+          Don't just read about my code—interact with it. Below is a live client-side simulation of my <strong class="text-slate-900 dark:text-white">Python/Flask Online Voting System</strong> complete with voter registration, one-vote integrity checks, and SQLite query telemetry.
+        </p>
+      </div>
+
+      <!-- Featured Interactive Sandbox: Online Voting System -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden reveal">
+        <!-- Project Banner Header -->
+        <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-violet-600/10 via-cyan-500/10 to-pink-500/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold accent-gradient text-white">LIVE INTERACTIVE SIMULATOR</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-xs font-mono border border-slate-200 dark:border-slate-700">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-xs font-mono border border-slate-200 dark:border-slate-700">Flask</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-xs font-mono border border-slate-200 dark:border-slate-700">SQLite</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-xs font-mono border border-slate-200 dark:border-slate-700">HTML/CSS</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Online Voting System</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+              Secure web-based voting architecture implementing voter authentication, registration, candidate management, tamper-resistant vote casting, and automated result generation.
+            </p>
+          </div>
+          <button id="resetVotingBtn" type="button" class="self-start lg:self-center px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-pink-500 transition-all inline-flex items-center gap-2">
+            <i class="fa-solid fa-rotate-right text-pink-500"></i> Reset Demo Session
+          </button>
+        </div>
+
+        <!-- Interactive Sandbox Body -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
+          <!-- Step 1 & 2: Voter Auth + Ballot -->
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+            <!-- Step 1: Voter Registration / Authentication -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-violet-600 dark:text-cyan-400">Step 1 &bull; Voter Authentication</span>
+                <span id="voterStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400">Not Authenticated</span>
+              </div>
+              <form id="voterAuthForm" class="flex flex-col sm:flex-row gap-2.5">
+                <input id="voterNameInput" type="text" placeholder="Enter your name to register (e.g., Alex)" class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl accent-gradient text-white text-sm font-semibold shadow-md hover:opacity-95 active:scale-95 transition-all whitespace-nowrap">
+                  <i class="fa-solid fa-shield-halved mr-1.5"></i>Authenticate Voter
+                </button>
+              </form>
+              <div id="voterTokenInfo" class="hidden text-xs font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="voterTokenText"></span>
+              </div>
+            </div>
+
+            <!-- Step 2: Candidate Ballot -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">Step 2 &bull; Cast Your Secure Vote</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Poll: Top Tech Priority for 2027</span>
+              </div>
+              <div id="candidatesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Dynamically rendered candidate cards -->
+              </div>
+            </div>
+
+            <!-- Inline Feedback Banner (Never uses alert!) -->
+            <div id="votingFeedback" class="hidden p-3.5 rounded-xl text-sm font-medium flex items-center gap-2.5"></div>
+          </div>
+
+          <!-- Step 3: Live Results & Simulated Flask/SQLite Backend Telemetry -->
+          <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 dark:bg-slate-950/50 space-y-6 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i class="fa-solid fa-chart-simple text-cyan-500"></i> Automated Live Results
+                </h4>
+                <span id="totalVotesBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-bold">Total: 24</span>
+              </div>
+              <div id="votingResultsBars" class="space-y-3.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Simulated Flask + SQLite Log Console -->
+            <div class="rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 overflow-hidden">
+              <div class="px-3.5 py-2 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span><i class="fa-solid fa-database text-emerald-400 mr-1.5"></i>Flask + SQLite Transaction Log</span>
+                <span class="text-emerald-400">200 OK</span>
+              </div>
+              <div id="sqlLogConsole" class="p-3.5 h-36 overflow-y-auto font-mono text-[11px] space-y-1.5 text-slate-300">
+                <div class="text-cyan-400">[INIT] Flask app booted &bull; SQLite integrity=ON</div>
+                <div class="text-slate-400">[SQL] SELECT id, name, votes FROM candidates;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Venture & Engineering Highlight Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- Plannygo Venture Card -->
+        <div class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg hover:border-pink-500/60 transition-all flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-amber-500 flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-pink-500/10 text-pink-600 dark:text-pink-400">Startup Venture</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Plannygo — Digital Event Services</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Co-founded and scaled a digital event service startup selected for the <strong class="text-slate-900 dark:text-white">JIC Accelerator Program</strong>. Engineered vendor ecosystems, growth funnels, and cross-functional service operations.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Product Strategy</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Vendor Ops</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Growth Marketing</span>
+          </div>
+        </div>
+
+        <!-- SIH 2024 Innovation Card -->
+        <div class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg hover:border-violet-500/60 transition-all flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600 to-cyan-500 flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-violet-500/10 text-violet-600 dark:text-cyan-400">Hackathon Selection</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Smart India Hackathon (SIH) 2024</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Secured placement among the <strong class="text-slate-900 dark:text-white">Top 30 Teams</strong> in internal selection by rapidly prototyping a real-world problem solution under tight deadlines with system design and pitch clarity.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Rapid Prototyping</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Problem Solving</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono">Team Pitching</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACHIEVEMENTS & CERTIFICATIONS VAULT ==================== -->
+  <section id="achievements" class="py-20 px-4 sm:px-6 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-7xl mx-auto space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <i class="fa-solid fa-award"></i> CREDENTIALS &amp; HONORS
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+            Achievements &amp; <span class="accent-text">Certifications</span>
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-cert-filter="all" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-gradient text-white shadow-md">All (7)</button>
+          <button type="button" data-cert-filter="honors" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Honors &amp; Stage</button>
+          <button type="button" data-cert-filter="nptel" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">IIT Madras NPTEL</button>
+          <button type="button" data-cert-filter="industry" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Industry</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Achievements Grid -->
+      <div id="achievementsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE CONTACT HUB ==================== -->
+  <section id="contact" class="py-20 px-4 sm:px-6 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Info & Instant Copy Cards -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <i class="fa-solid fa-paper-plane"></i> LET'S CONNECT
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+              Ready to Build <span class="accent-text">Together?</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400">
+              Seeking opportunities in <strong class="text-slate-900 dark:text-white">Software Development, Backend Engineering, and Product Engineering</strong>—or exciting startup collaborations.
+            </p>
+          </div>
+
+          <!-- Interactive Quick Contact Cards -->
+          <div class="space-y-3">
+            <!-- Email Copy Card -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-violet-500 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-envelope text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                  <div class="font-semibold text-sm truncate text-slate-900 dark:text-white">jainkushagra279@gmail.com</div>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('jainkushagra279@gmail.com', 'Email')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-violet-600 hover:text-white text-xs font-semibold transition-colors shrink-0">
+                <i class="fa-regular fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+
+            <!-- Phone Copy Card -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-cyan-500 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-phone text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Phone</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white">+91 8764164184</div>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('+91 8764164184', 'Phone number')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white text-xs font-semibold transition-colors shrink-0">
+                <i class="fa-regular fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <a href="https://www.linkedin.com/in/kushagra-jain-474978270/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-blue-500 transition-colors group">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">LinkedIn</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white truncate">in/kushagra-jain-474978270</div>
+                </div>
+              </div>
+              <span class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-600 group-hover:text-white text-xs font-semibold transition-colors shrink-0">
+                Open <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Message Composer -->
+        <div class="lg:col-span-7 reveal">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Send a Quick Note</h3>
+              <span class="text-xs font-mono text-emerald-500 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Replies fast
+              </span>
+            </div>
+
+            <form id="contactForm" class="space-y-4">
+              <!-- Topic Selector Pills -->
+              <div class="space-y-2">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">What are we talking about?</label>
+                <div class="flex flex-wrap gap-2" id="topicPills">
+                  <button type="button" data-topic="Software Development Role" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-semibold accent-gradient text-white shadow-sm">Software Dev Role</button>
+                  <button type="button" data-topic="Backend Engineering" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Backend Engg</button>
+                  <button type="button" data-topic="Product Engineering" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Product Engg</button>
+                  <button type="button" data-topic="Startup / Plannygo Partnership" class="topic-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Startup Partnership</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Your Name</label>
+                  <input id="senderName" type="text" required placeholder="Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Your Email</label>
+                  <input id="senderEmail" type="email" required placeholder="priya@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                </div>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Message</label>
+                <textarea id="senderMessage" rows="4" required placeholder="Tell me about the role, project, or collaboration idea..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <button type="submit" class="flex-1 py-3.5 px-6 rounded-2xl accent-gradient text-white font-bold text-sm shadow-lg accent-shadow hover:scale-[1.02] active:scale-95 transition-all inline-flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Send Message</span>
+                </button>
+                <button id="mailtoDirectBtn" type="button" class="py-3.5 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:border-violet-500 transition-all inline-flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                  <span>Open Email App</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation Box -->
+            <div id="contactSuccess" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm space-y-1">
+              <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Message Queued Successfully!</div>
+              <p class="text-xs opacity-90" id="contactSuccessMeta"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 px-4 sm:px-6 border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg accent-gradient text-white font-black text-xs flex items-center justify-center">KJ</span>
+        <span>Built with vibrant code &amp; curiosity by <strong class="text-slate-800 dark:text-slate-200">Kushagra Jain</strong></span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono">
+        <span>Jaipur, Rajasthan</span>
+        <span>&bull;</span>
+        <button type="button" id="footerCmdBtn" class="hover:text-violet-500 transition-colors">Press ⌘K to Navigate</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== COMMAND PALETTE MODAL (Ctrl+K / Cmd+K) ==================== -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-violet-500"></i>
+        <input id="cmdSearchInput" type="text" placeholder="Jump to section, toggle theme, copy email..." class="w-full bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none" />
+        <button id="cmdCloseBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-500">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-72 overflow-y-auto p-2 space-y-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINTABLE RESUME SNAPSHOT MODAL ==================== -->
+  <div id="resumeModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[88vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-violet-500"></i> Kushagra Jain — Resume Snapshot
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl accent-gradient text-white text-xs font-semibold shadow-sm hover:opacity-90">
+            <i class="fa-solid fa-print mr-1.5"></i>Print / Save PDF
+          </button>
+          <button id="closeResumeBtn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-rose-500 hover:text-white transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="resumePrintArea" class="p-6 sm:p-8 overflow-y-auto space-y-5 text-sm text-slate-700 dark:text-slate-300">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-2xl font-black text-slate-900 dark:text-white">KUSHAGRA JAIN</h2>
+          <p class="text-xs sm:text-sm font-medium text-violet-600 dark:text-cyan-400 mt-0.5">Computer Science Undergraduate | Software Development | Co-Founder @ Plannygo</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jaipur, Rajasthan &bull; jainkushagra279@gmail.com &bull; +91 8764164184 &bull; linkedin.com/in/kushagra-jain-474978270</p>
+        </div>
+        <div>
+          <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Summary</h3>
+          <p class="text-xs sm:text-sm leading-relaxed">Computer Science undergraduate with hands-on backend development experience in Python and Flask, complemented by entrepreneurial leadership as Co-Founder of Plannygo. Seeking opportunities in Software Development, Backend Engineering, and Product Engineering.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Education</h3>
+            <p class="font-semibold text-slate-900 dark:text-white">B.Tech — Computer Science &amp; Engineering</p>
+            <p class="text-xs text-slate-500">JECRC University, Jaipur (2023 – 2027)</p>
+          </div>
+          <div>
+            <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Languages</h3>
+            <p class="text-xs sm:text-sm">English, Hindi, French (DELF A2)</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Technical Skills</h3>
+          <p class="text-xs sm:text-sm leading-relaxed"><strong>Languages:</strong> Python, Java, C++, SQL &bull; <strong>Web:</strong> Flask, HTML, CSS, REST APIs &bull; <strong>Databases:</strong> SQLite, MySQL &bull; <strong>Core CS:</strong> DSA, OOP, DBMS, OS, Computer Networks &bull; <strong>Tools:</strong> VS Code, GitHub, LeetCode, Excel, Canva, Salesforce</p>
+        </div>
+        <div>
+          <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Experience</h3>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+            <li><strong>Co-Founder — Plannygo (2023–Present):</strong> Led business development, marketing, operations, vendor partnerships, and product growth.</li>
+            <li><strong>Strategic Campus Lead — E-Cell, IIT Bombay (Jul 2024–Dec 2024):</strong> Executed outreach campaigns for entrepreneurship summits reaching 5,000+ students.</li>
+            <li><strong>JIC Core Team — JECRC Incubation Centre (2023–Present):</strong> Coordinated incubation outreach, EDP planning, workshops, and mentor sessions.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Project</h3>
+          <p class="text-xs sm:text-sm"><strong>Online Voting System (Python, Flask, HTML, CSS, SQLite):</strong> Secure web-based voting system featuring voter authentication, registration, candidate management, vote casting, database integrity, and automated results.</p>
+        </div>
+        <div>
+          <h3 class="font-bold uppercase text-xs tracking-wider text-slate-900 dark:text-white mb-1">Achievements &amp; Certifications</h3>
+          <p class="text-xs sm:text-sm leading-relaxed">SIH 2024 Top 30 Teams (Internal Selection) &bull; Startup Selected for JIC Accelerator Program &bull; NPTEL IIT Madras (Business Development, Entrepreneurship Essentials, Discrete Mathematics) &bull; Salesforce Certification &bull; Anchoring Team Member, JU Rhythm 2024.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== INTERACTIVE APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. SAFE STORAGE & TOAST NOTIFICATION ENGINE
+       ========================================================================= */
+    function safeStorageGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (err) {
+        // Ignore storage errors in restricted iframes
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-cyan-400';
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-slate-900/95 text-white border border-slate-700 shadow-2xl flex items-center gap-2.5 text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300';
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Clipboard copy using execCommand for iframe compatibility
+    function copyText(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Could not copy ${label}`, 'info');
+      }
+    }
+
+    /* =========================================================================
+       2. DARK / LIGHT MODE & VIBRANT ACCENT SWITCHER
+       ========================================================================= */
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyTheme(mode) {
+      if (mode === 'dark') {
+        htmlEl.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun text-base';
+      } else {
+        htmlEl.classList.remove('dark');
+        themeIcon.className = 'fa-solid fa-moon text-base text-violet-600';
+      }
+      safeStorageSet('kj_theme', mode);
+    }
+
+    function toggleTheme() {
+      const next = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} Mode`, 'info');
+    }
+
+    // Initialize Theme
+    applyTheme(safeStorageGet('kj_theme', 'dark'));
+    themeToggleBtn.addEventListener('click', toggleTheme);
+
+    // Accent Switcher
+    const accentButtons = document.querySelectorAll('[data-set-accent]');
+    function applyAccent(accentName) {
+      document.body.setAttribute('data-accent', accentName);
+      safeStorageSet('kj_accent', accentName);
+      accentButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-set-accent') === accentName;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-offset-1', active);
+        btn.classList.toggle('ring-violet-500', active);
+        btn.classList.toggle('opacity-70', !active);
+      });
+    }
+
+    applyAccent(safeStorageGet('kj_accent', 'cyber'));
+    accentButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const accent = btn.getAttribute('data-set-accent');
+        applyAccent(accent);
+        showToast(`Palette updated to ${accent.toUpperCase()}`, 'info');
+      });
+    });
+
+    /* =========================================================================
+       3. HERO TYPEWRITER EFFECT & INTERACTIVE PARTICLE CANVAS
+       ========================================================================= */
+    const roles = [
+      'Backend Developer (Python & Flask)',
+      'Co-Founder @ Plannygo',
+      'Computer Science Undergraduate',
+      'Product & Growth Strategist',
+      'SIH 2024 Top 30 Innovator'
+    ];
+    let roleIdx = 0, charIdx = 0, isDeleting = false;
+    const typeEl = document.getElementById('typewriterText');
+
+    function tickTypewriter() {
+      const current = roles[roleIdx];
+      typeEl.textContent = isDeleting
+        ? current.substring(0, charIdx--)
+        : current.substring(0, charIdx++);
+
+      let delay = isDeleting ? 38 : 72;
+      if (!isDeleting && charIdx === current.length + 1) {
+        delay = 1600;
+        isDeleting = true;
+      } else if (isDeleting && charIdx < 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        charIdx = 0;
+        delay = 300;
+      }
+      setTimeout(tickTypewriter, delay);
+    }
+
+    // Responsive Particle Network Canvas
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const pointer = { x: null, y: null, radius: 130 };
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = parent.clientWidth * dpr;
+      canvas.height = parent.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initParticles(parent.clientWidth, parent.clientHeight);
+    }
+
+    function initParticles(w, h) {
+      const count = Math.min(Math.floor((w * h) / 16000), 65);
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: (Math.random() - 0.5) * 0.65,
+          size: Math.random() * 2.4 + 1.4,
+          hueShift: i % 3
+        });
+      }
+    }
+
+    function getAccentColors() {
+      const style = getComputedStyle(document.body);
+      return [
+        style.getPropertyValue('--accent-1').trim() || '#7c3aed',
+        style.getPropertyValue('--accent-2').trim() || '#06b6d4',
+        style.getPropertyValue('--accent-3').trim() || '#ec4899'
+      ];
+    }
+
+    function animateCanvas() {
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      const colors = getAccentColors();
+      const isDark = htmlEl.classList.contains('dark');
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        // Gentle pointer attraction/repulsion
+        if (pointer.x !== null && pointer.y !== null) {
+          const dx = pointer.x - p.x;
+          const dy = pointer.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < pointer.radius && dist > 1) {
+            p.x -= (dx / dist) * 0.8;
+            p.y -= (dy / dist) * 0.8;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = colors[p.hueShift];
+        ctx.globalAlpha = isDark ? 0.75 : 0.55;
+        ctx.fill();
+
+        // Connect nearby nodes
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = colors[p.hueShift];
+            ctx.globalAlpha = (1 - dist / 120) * (isDark ? 0.25 : 0.18);
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateCanvas);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    });
+    canvas.addEventListener('mouseleave', () => { pointer.x = null; pointer.y = null; });
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.touches[0].clientX - rect.left;
+        pointer.y = e.touches[0].clientY - rect.top;
+      }
+    }, { passive: true });
+    canvas.addEventListener('touchend', () => { pointer.x = null; pointer.y = null; });
+    window.addEventListener('resize', resizeCanvas);
+
+    /* =========================================================================
+       4. INTERACTIVE DEVELOPER CLI TERMINAL
+       ========================================================================= */
+    const termOutput = document.getElementById('terminalOutput');
+    const termInput = document.getElementById('terminalInput');
+    const termForm = document.getElementById('terminalForm');
+    const cmdHistory = [];
+    let historyPtr = -1;
+
+    const terminalCommands = {
+      help: () => `<span class="text-cyan-300">Available commands:</span>
+        <div class="grid grid-cols-2 gap-1 mt-1 text-slate-300">
+          <div><span class="text-amber-300">about</span> — Quick bio</div>
+          <div><span class="text-amber-300">skills</span> — Tech stack</div>
+          <div><span class="text-amber-300">plannygo</span> — Startup story</div>
+          <div><span class="text-amber-300">experience</span> — Leadership</div>
+          <div><span class="text-amber-300">project</span> — Voting System</div>
+          <div><span class="text-amber-300">certs</span> — NPTEL &amp; honors</div>
+          <div><span class="text-amber-300">languages</span> — EN/HI/FR</div>
+          <div><span class="text-amber-300">contact</span> — Reach out</div>
+          <div><span class="text-amber-300">theme</span> — Toggle Dark/Light</div>
+          <div><span class="text-amber-300">clear</span> — Clear terminal</div>
+        </div>`,
+      about: () => `<span class="text-emerald-300">Kushagra Jain</span> — B.Tech CSE Undergraduate @ JECRC University, Jaipur (2023–2027). Backend developer in Python/Flask &amp; Co-Founder of Plannygo. Seeking Software, Backend &amp; Product Engineering opportunities.`,
+      skills: () => `<div><span class="text-pink-400">Languages:</span> Python, Java, C++, SQL</div>
+        <div><span class="text-cyan-400">Web &amp; DB:</span> Flask, HTML, CSS, REST APIs, SQLite, MySQL</div>
+        <div><span class="text-amber-300">Core CS:</span> DSA, OOP, DBMS, OS, Computer Networks</div>
+        <div><span class="text-emerald-300">Tools:</span> VS Code, GitHub, LeetCode, Excel, Canva, Salesforce</div>`,
+      plannygo: () => `<span class="text-pink-400 font-bold">Plannygo (2023 – Present)</span> — Digital Event Service Company selected for the <span class="text-emerald-300">JIC Accelerator Program</span>. Co-founded &amp; led business development, marketing campaigns, vendor partnerships, operations, and product growth.`,
+      experience: () => `<ul class="space-y-1 text-slate-300">
+        <li>• <span class="text-cyan-300">Co-Founder</span> @ Plannygo (2023–Present)</li>
+        <li>• <span class="text-cyan-300">Strategic Campus Lead</span> @ E-Cell, IIT Bombay (Jul–Dec 2024, 5,000+ reach)</li>
+        <li>• <span class="text-cyan-300">JIC Core Team</span> @ JECRC Incubation Centre (2023–Present)</li>
+      </ul>`,
+      project: () => `<span class="text-emerald-300 font-bold">Online Voting System</span> (Python, Flask, HTML, CSS, SQLite) — Secure auth, voter registration, candidate management, DB integrity &amp; automated result generation. <a href="#projects" class="underline text-cyan-400">Jump to Live Demo &rarr;</a>`,
+      certs: () => `<ul class="space-y-1 text-slate-300">
+        <li>🏆 SIH 2024 — Top 30 Teams (Internal Selection)</li>
+        <li>🚀 JIC Accelerator Program Selected Startup</li>
+        <li>📜 NPTEL IIT Madras: Business Dev, Entrepreneurship, Discrete Math</li>
+        <li>☁️ Salesforce Certification &bull; 🎙️ JU Rhythm 2024 Anchor</li>
+      </ul>`,
+      languages: () => `Spoken Languages: <span class="text-cyan-300">English</span> (Fluent), <span class="text-emerald-300">Hindi</span> (Native), <span class="text-pink-400">French</span> (DELF A2 Certified).`,
+      contact: () => `Email: <span class="text-cyan-300">jainkushagra279@gmail.com</span> | Phone: <span class="text-emerald-300">+91 8764164184</span> | Location: Jaipur, Rajasthan.`,
+      whoami: () => `guest@recruiter-session (Welcome to Kushagra's interactive portfolio!)`,
+      theme: () => {
+        toggleTheme();
+        return `<span class="text-amber-300">Theme toggled successfully!</span>`;
+      }
+    };
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+
+      cmdHistory.unshift(cmd);
+      historyPtr = -1;
+
+      if (cmd === 'clear') {
+        termOutput.innerHTML = `<div class="text-slate-500">Terminal cleared. Type <span class="text-amber-300">help</span> for commands.</div>`;
+        return;
+      }
+
+      const cmdLine = document.createElement('div');
+      cmdLine.innerHTML = `<span class="text-fuchsia-400 font-bold">$</span> <span class="text-white">${cmd}</span>`;
+      termOutput.appendChild(cmdLine);
+
+      const responseDiv = document.createElement('div');
+      responseDiv.className = 'pl-3 border-l-2 border-slate-700 text-slate-300';
+      if (terminalCommands[cmd]) {
+        responseDiv.innerHTML = terminalCommands[cmd]();
+      } else {
+        responseDiv.innerHTML = `<span class="text-rose-400">Command not found:</span> "${cmd}". Try <span class="text-amber-300">help</span>, <span class="text-amber-300">skills</span>, or <span class="text-amber-300">plannygo</span>.`;
+      }
+      termOutput.appendChild(responseDiv);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTerminalCommand(termInput.value);
+      termInput.value = '';
+    });
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && cmdHistory.length) {
+        e.preventDefault();
+        historyPtr = Math.min(historyPtr + 1, cmdHistory.length - 1);
+        termInput.value = cmdHistory[historyPtr];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        historyPtr = Math.max(historyPtr - 1, -1);
+        termInput.value = historyPtr === -1 ? '' : cmdHistory[historyPtr];
+      }
+    });
+
+    document.querySelectorAll('.term-chip').forEach((chip) => {
+      chip.addEventListener('click', () => runTerminalCommand(chip.getAttribute('data-cmd')));
+    });
+
+    /* =========================================================================
+       5. INTERACTIVE SKILL MATRIX & INSPECTOR
+       ========================================================================= */
+    const skillsData = [
+      { name: 'Python', cat: 'languages', badge: 'Backend Core', icon: 'fa-brands fa-python', level: 92, desc: 'Primary backend language for building Flask web applications, secure logic workflows, and solving algorithmic challenges.', applied: ['Online Voting System', 'REST APIs', 'DSA Practice'] },
+      { name: 'Flask', cat: 'web', badge: 'Web Framework', icon: 'fa-solid fa-flask', level: 88, desc: 'Hands-on experience architecting routes, authentication flows, database integration, and template rendering.', applied: ['Online Voting System', 'Backend Workflows'] },
+      { name: 'Java', cat: 'languages', badge: 'OOP & Core', icon: 'fa-brands fa-java', level: 82, desc: 'Strong foundation in object-oriented design patterns, collections, and structured software engineering.', applied: ['OOP Principles', 'Academic Projects'] },
+      { name: 'C++', cat: 'languages', badge: 'Performance', icon: 'fa-solid fa-code', level: 80, desc: 'Used for competitive problem solving, memory concepts, and implementing core data structures efficiently.', applied: ['DSA & LeetCode', 'Core CS'] },
+      { name: 'SQL', cat: 'languages', badge: 'Data Querying', icon: 'fa-solid fa-table', level: 86, desc: 'Designing relational schemas, complex joins, constraints, and maintaining database transactional integrity.', applied: ['Online Voting System', 'DBMS'] },
+      { name: 'REST APIs', cat: 'web', badge: 'Architecture', icon: 'fa-solid fa-plug', level: 84, desc: 'Designing clean HTTP endpoints, status handling, JSON payloads, and decoupled backend-frontend integrations.', applied: ['Flask Services', 'Backend Engg'] },
+      { name: 'HTML & CSS', cat: 'web', badge: 'Frontend UI', icon: 'fa-brands fa-html5', level: 90, desc: 'Crafting responsive, accessible, and user-friendly interfaces that deliver smooth end-to-end user experiences.', applied: ['Online Voting System', 'Web Interfaces'] },
+      { name: 'SQLite', cat: 'web', badge: 'Embedded DB', icon: 'fa-solid fa-database', level: 88, desc: 'Implemented relational persistence, voter registration tables, and double-vote prevention integrity rules.', applied: ['Online Voting System'] },
+      { name: 'MySQL', cat: 'web', badge: 'RDBMS', icon: 'fa-solid fa-server', level: 82, desc: 'Managing structured tables, normalization, indexing, and multi-table queries in relational environments.', applied: ['DBMS Lab', 'Backend Projects'] },
+      { name: 'Data Structures & Algorithms', cat: 'core', badge: 'Problem Solving', icon: 'fa-solid fa-diagram-project', level: 85, desc: 'Actively strengthening algorithmic efficiency across arrays, trees, graphs, dynamic programming, and LeetCode problems.', applied: ['LeetCode', 'SIH 2024'] },
+      { name: 'OOP', cat: 'core', badge: 'CS Fundamental', icon: 'fa-solid fa-cubes', level: 88, desc: 'Applying encapsulation, inheritance, polymorphism, and abstraction to write maintainable modular code.', applied: ['Java & Python Apps'] },
+      { name: 'DBMS', cat: 'core', badge: 'CS Fundamental', icon: 'fa-solid fa-layer-group', level: 86, desc: 'Deep understanding of ACID properties, normalization, indexing, and transaction integrity.', applied: ['Online Voting System', 'SQL'] },
+      { name: 'Operating Systems', cat: 'core', badge: 'CS Fundamental', icon: 'fa-solid fa-microchip', level: 80, desc: 'Process scheduling, concurrency, deadlocks, memory management, and file systems.', applied: ['B.Tech CSE Core'] },
+      { name: 'Computer Networks', cat: 'core', badge: 'CS Fundamental', icon: 'fa-solid fa-network-wired', level: 80, desc: 'TCP/IP stack, HTTP/HTTPS protocols, DNS, routing, and client-server communication models.', applied: ['Web & REST APIs'] },
+      { name: 'GitHub & VS Code', cat: 'tools', badge: 'Dev Workflow', icon: 'fa-brands fa-github', level: 90, desc: 'Version control branching, pull requests, debugging workflows, and collaborative code management.', applied: ['All Software Projects'] },
+      { name: 'Salesforce', cat: 'tools', badge: 'CRM Certified', icon: 'fa-brands fa-salesforce', level: 84, desc: 'Certified in Salesforce fundamentals, CRM workflows, customer engagement pipelines, and stakeholder tracking.', applied: ['Salesforce Certification', 'Plannygo'] },
+      { name: 'LeetCode', cat: 'tools', badge: 'Coding Arena', icon: 'fa-solid fa-terminal', level: 84, desc: 'Consistent algorithmic problem solving to sharpen coding interview speed and code quality.', applied: ['SWE Interview Prep'] },
+      { name: 'Excel & Canva', cat: 'tools', badge: 'Ops & Design', icon: 'fa-solid fa-chart-pie', level: 88, desc: 'Operational analytics, vendor tracking spreadsheets, pitch decks, and high-conversion campaign creatives.', applied: ['Plannygo', 'E-Cell IIT Bombay'] },
+      { name: 'Leadership & Stakeholder Mgmt', cat: 'soft', badge: 'Founder Skill', icon: 'fa-solid fa-users-gear', level: 95, desc: 'Leading startup operations, aligning vendors/clients, and collaborating across technical and business teams.', applied: ['Plannygo', 'JIC Core Team'] },
+      { name: 'Business Dev & Outreach', cat: 'soft', badge: 'Growth', icon: 'fa-solid fa-handshake', level: 94, desc: 'NPTEL-certified in scaling ventures; executed 5,000+ student outreach and built strategic startup partnerships.', applied: ['Plannygo', 'E-Cell IIT Bombay'] },
+      { name: 'Public Speaking & Anchoring', cat: 'soft', badge: 'Stage Presence', icon: 'fa-solid fa-microphone-lines', level: 92, desc: 'Hosted live stage proceedings at JU Rhythm 2024 and pitched startups at entrepreneurship ecosystem events.', applied: ['JU Rhythm 2024', 'EDP Workshops'] }
+    ];
+
+    let activeSkillCat = 'all';
+    let selectedSkillName = 'Python';
+
+    function updateSkillInspector(skill) {
+      selectedSkillName = skill.name;
+      document.getElementById('inspectorBadge').textContent = skill.badge;
+      document.getElementById('inspectorIcon').innerHTML = `<i class="${skill.icon}"></i>`;
+      document.getElementById('inspectorTitle').textContent = skill.name;
+      document.getElementById('inspectorCategory').textContent = skill.cat.toUpperCase();
+      document.getElementById('inspectorDesc').textContent = skill.desc;
+      document.getElementById('inspectorLevelText').textContent = `${skill.level}%`;
+      document.getElementById('inspectorBar').style.width = `${skill.level}%`;
+      document.getElementById('inspectorApplied').innerHTML = skill.applied
+        .map((item) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">${item}</span>`)
+        .join('');
+    }
+
+    function renderSkills() {
+      const query = document.getElementById('skillSearchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('skillsGrid');
+      const filtered = skillsData.filter((s) => {
+        const matchCat = activeSkillCat === 'all' || s.cat === activeSkillCat;
+        const matchText = s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="w-full p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500">No skills matched "${query}". Try searching Python, Flask, or Leadership.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((skill) => {
+        const isSelected = skill.name === selectedSkillName;
+        return `
+          <button type="button" data-skill-name="${skill.name}" class="skill-pill px-4 py-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 hover:scale-[1.03] active:scale-95 ${
+            isSelected
+              ? 'accent-gradient text-white border-transparent shadow-lg accent-shadow'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-violet-500'
+          }">
+            <i class="${skill.icon} ${isSelected ? 'text-white' : 'text-violet-500 dark:text-cyan-400'}"></i>
+            <span class="text-sm font-semibold">${skill.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.skill-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = skillsData.find((s) => s.name === btn.getAttribute('data-skill-name'));
+          if (found) {
+            updateSkillInspector(found);
+            renderSkills();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('.skill-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeSkillCat = tab.getAttribute('data-skill-cat');
+        document.querySelectorAll('.skill-tab').forEach((t) => {
+          const active = t === tab;
+          t.className = active
+            ? 'skill-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-gradient text-white shadow-md transition-all'
+            : 'skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-violet-500 transition-all';
+        });
+        renderSkills();
+      });
+    });
+
+    document.getElementById('skillSearchInput').addEventListener('input', renderSkills);
+
+    /* =========================================================================
+       6. EXPERIENCE FILTER & EXPAND/COLLAPSE CONTROLS
+       ========================================================================= */
+    document.querySelectorAll('.exp-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-exp-filter');
+        document.querySelectorAll('.exp-filter-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-gradient text-white shadow-md'
+            : 'exp-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300';
+        });
+        document.querySelectorAll('.exp-card').forEach((card) => {
+          const show = filter === 'all' || card.getAttribute('data-exp-type') === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    document.querySelectorAll('.toggle-exp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.exp-card');
+        const details = card.querySelector('.exp-details');
+        const isHidden = details.classList.toggle('hidden');
+        btn.querySelector('span').textContent = isHidden ? 'Show Details' : 'Hide Details';
+        btn.querySelector('i').style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+
+    /* =========================================================================
+       7. LIVE INTERACTIVE "ONLINE VOTING SYSTEM" SANDBOX
+       ========================================================================= */
+    const initialCandidates = [
+      { id: 1, name: 'AI-Native Backends', party: 'Python & Flask Track', icon: 'fa-brain', color: 'from-violet-600 to-indigo-500', votes: 9 },
+      { id: 2, name: 'Zero-Trust Security', party: 'Auth & DB Integrity', icon: 'fa-shield-halved', color: 'from-cyan-500 to-blue-600', votes: 7 },
+      { id: 3, name: 'Product-Led Startups', party: 'Founder Growth Track', icon: 'fa-rocket', color: 'from-pink-500 to-rose-500', votes: 5 },
+      { id: 4, name: 'Cloud-Native APIs', party: 'Scalable Systems', icon: 'fa-cloud', color: 'from-emerald-500 to-teal-500', votes: 3 }
+    ];
+
+    let votingState = {
+      voterName: null,
+      voterToken: null,
+      hasVoted: false,
+      votedForId: null,
+      candidates: JSON.parse(JSON.stringify(initialCandidates))
+    };
+
+    function appendSqlLog(msg, colorClass = 'text-slate-300') {
+      const consoleEl = document.getElementById('sqlLogConsole');
+      const line = document.createElement('div');
+      line.className = colorClass;
+      const time = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      line.textContent = `[${time}] ${msg}`;
+      consoleEl.appendChild(line);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function setVotingFeedback(message, tone = 'info') {
+      const el = document.getElementById('votingFeedback');
+      el.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300', 'bg-amber-500/15', 'text-amber-700', 'dark:text-amber-300');
+      if (tone === 'success') {
+        el.classList.add('bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+        el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
+      } else if (tone === 'error') {
+        el.classList.add('bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+        el.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>${message}</span>`;
+      } else {
+        el.classList.add('bg-amber-500/15', 'text-amber-700', 'dark:text-amber-300');
+        el.innerHTML = `<i class="fa-solid fa-lock"></i><span>${message}</span>`;
+      }
+    }
+
+    function renderVotingSandbox() {
+      const listEl = document.getElementById('candidatesList');
+      const barsEl = document.getElementById('votingResultsBars');
+      const totalVotes = votingState.candidates.reduce((sum, c) => sum + c.votes, 0);
+      document.getElementById('totalVotesBadge').textContent = `Total: ${totalVotes}`;
+
+      listEl.innerHTML = votingState.candidates.map((c) => {
+        const selected = votingState.votedForId === c.id;
+        return `
+          <div class="p-4 rounded-2xl border transition-all ${
+            selected
+              ? 'border-emerald-500 bg-emerald-500/10 shadow-md'
+              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-violet-500/60'
+          }">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr ${c.color} text-white flex items-center justify-center text-sm shadow-sm">
+                  <i class="fa-solid ${c.icon}"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white leading-tight">${c.name}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${c.party}</div>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-vote-id="${c.id}" class="cast-vote-btn w-full py-2 rounded-xl text-xs font-bold transition-all ${
+              selected
+                ? 'bg-emerald-500 text-white cursor-default'
+                : votingState.hasVoted
+                  ? 'bg-slate-200 dark:bg-slate-700 text-slate-500 cursor-not-allowed'
+                  : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-violet-600 hover:text-white hover:border-transparent'
+            }">
+              ${selected ? '<i class="fa-solid fa-check mr-1"></i>Vote Recorded' : 'Cast Vote'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Render Live Result Bars
+      const sorted = [...votingState.candidates].sort((a, b) => b.votes - a.votes);
+      barsEl.innerHTML = sorted.map((c) => {
+        const pct = totalVotes ? Math.round((c.votes / totalVotes) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700 dark:text-slate-200">${c.name}</span>
+              <span class="font-mono text-slate-500 dark:text-slate-400">${c.votes} votes (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${c.color} transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.cast-vote-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleCastVote(Number(btn.getAttribute('data-vote-id'))));
+      });
+    }
+
+    document.getElementById('voterAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('voterNameInput');
+      const name = nameInput.value.trim();
+      if (!name) {
+        setVotingFeedback('Please enter your name to generate a verified Voter ID.', 'error');
+        return;
+      }
+      const token = 'VTR-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+      votingState.voterName = name;
+      votingState.voterToken = token;
+
+      const pill = document.getElementById('voterStatusPill');
+      pill.textContent = 'Verified';
+      pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+
+      document.getElementById('voterTokenInfo').classList.remove('hidden');
+      document.getElementById('voterTokenText').textContent = `Session active for ${name} • Token: ${token}`;
+      setVotingFeedback(`Welcome ${name}! You are authenticated and eligible to cast 1 secure ballot.`, 'success');
+      appendSqlLog(`POST /api/register -> INSERT INTO voters (name, token) VALUES ('${name}', '${token}');`, 'text-emerald-400');
+    });
+
+    function handleCastVote(candidateId) {
+      if (!votingState.voterToken) {
+        setVotingFeedback('Authentication required! Complete Step 1 above before casting your vote.', 'info');
+        appendSqlLog('POST /api/vote -> 401 UNAUTHORIZED (Missing Voter Token)', 'text-amber-400');
+        return;
+      }
+      if (votingState.hasVoted) {
+        setVotingFeedback('Database Integrity Triggered: Double voting is blocked for this Voter Token.', 'error');
+        appendSqlLog(`POST /api/vote -> 409 CONFLICT (UNIQUE constraint failed: voters.has_voted for ${votingState.voterToken})`, 'text-rose-400');
+        return;
+      }
+
+      const candidate = votingState.candidates.find((c) => c.id === candidateId);
+      if (!candidate) return;
+
+      candidate.votes += 1;
+      votingState.hasVoted = true;
+      votingState.votedForId = candidateId;
+
+      appendSqlLog(`BEGIN TRANSACTION; UPDATE candidates SET votes=votes+1 WHERE id=${candidateId};`, 'text-cyan-400');
+      appendSqlLog(`UPDATE voters SET has_voted=1 WHERE token='${votingState.voterToken}'; COMMIT;`, 'text-emerald-400');
+      setVotingFeedback(`Vote securely recorded for "${candidate.name}"! Results updated automatically.`, 'success');
+      showToast(`Ballot cast for ${candidate.name}!`);
+      renderVotingSandbox();
+    }
+
+    document.getElementById('resetVotingBtn').addEventListener('click', () => {
+      votingState = {
+        voterName: null,
+        voterToken: null,
+        hasVoted: false,
+        votedForId: null,
+        candidates: JSON.parse(JSON.stringify(initialCandidates))
+      };
+      document.getElementById('voterNameInput').value = '';
+      document.getElementById('voterTokenInfo').classList.add('hidden');
+      document.getElementById('votingFeedback').classList.add('hidden');
+      const pill = document.getElementById('voterStatusPill');
+      pill.textContent = 'Not Authenticated';
+      pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400';
+      document.getElementById('sqlLogConsole').innerHTML = `<div class="text-cyan-400">[RESET] Demo session reset &bull; SQLite integrity=ON</div>`;
+      renderVotingSandbox();
+      showToast('Voting Sandbox reset', 'info');
+    });
+
+    /* =========================================================================
+       8. ACHIEVEMENTS & CERTIFICATIONS VAULT
+       ========================================================================= */
+    const achievementsData = [
+      { title: 'Smart India Hackathon (SIH) 2024', subtitle: 'Top 30 Teams (Internal Selection)', cat: 'honors', icon: 'fa-trophy', gradient: 'from-amber-500 to-orange-500', desc: 'Selected among the Top 30 teams in campus-wide internal screening for innovative technical problem solving.' },
+      { title: 'JIC Accelerator Program', subtitle: 'Startup Selection — Plannygo', cat: 'honors', icon: 'fa-rocket', gradient: 'from-violet-600 to-fuchsia-500', desc: 'Co-founded venture Plannygo selected into the JECRC Incubation Centre Accelerator cohort for mentorship and scaling.' },
+      { title: 'Business Development: From Start to Scale', subtitle: 'NPTEL — IIT Madras', cat: 'nptel', icon: 'fa-chart-line', gradient: 'from-cyan-500 to-blue-600', desc: 'Certified in startup growth frameworks, customer acquisition channels, and scalable revenue strategy.' },
+      { title: 'Entrepreneurship Essentials', subtitle: 'NPTEL — IIT Madras', cat: 'nptel', icon: 'fa-lightbulb', gradient: 'from-emerald-500 to-cyan-500', desc: 'Mastered venture validation, lean startup methodology, market sizing, and operational execution.' },
+      { title: 'Discrete Mathematics', subtitle: 'NPTEL — IIT Madras', cat: 'nptel', icon: 'fa-square-root-variable', gradient: 'from-indigo-500 to-violet-600', desc: 'Strengthened mathematical CS foundations across logic, graph theory, combinatorics, and relations.' },
+      { title: 'Salesforce Certification', subtitle: 'CRM & Cloud Ecosystem', cat: 'industry', icon: 'fa-brands fa-salesforce', gradient: 'from-sky-500 to-blue-500', desc: 'Validated proficiency in Salesforce CRM tools, customer lifecycle workflows, and cloud platform fundamentals.' },
+      { title: 'Anchoring Team Member — JU Rhythm 2024', subtitle: 'Stage Hosting & Coordination', cat: 'honors', icon: 'fa-microphone-lines', gradient: 'from-pink-500 to-rose-500', desc: 'Hosted and coordinated major stage proceedings while collaborating with organizers and technical teams for seamless live execution.' }
+    ];
+
+    function renderAchievements(filter = 'all') {
+      const grid = document.getElementById('achievementsGrid');
+      const items = filter === 'all' ? achievementsData : achievementsData.filter((a) => a.cat === filter);
+      grid.innerHTML = items.map((item) => {
+        const iconClass = item.icon.startsWith('fa-brands') ? item.icon : `fa-solid ${item.icon}`;
+        return `
+          <div class="group p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${item.gradient} text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 transition-transform">
+                <i class="${iconClass}"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">${item.title}</h3>
+                <div class="text-xs font-mono font-semibold text-violet-600 dark:text-cyan-400 mt-1">${item.subtitle}</div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.cert-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-cert-filter');
+        document.querySelectorAll('.cert-filter-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold accent-gradient text-white shadow-md'
+            : 'cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300';
+        });
+        renderAchievements(filter);
+      });
+    });
+
+    /* =========================================================================
+       9. CONTACT FORM & TOPIC SELECTOR
+       ========================================================================= */
+    let selectedTopic = 'Software Development Role';
+
+    document.querySelectorAll('.topic-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        selectedTopic = pill.getAttribute('data-topic');
+        document.querySelectorAll('.topic-pill').forEach((p) => {
+          const active = p === pill;
+          p.className = active
+            ? 'topic-pill px-3.5 py-2 rounded-xl text-xs font-semibold accent-gradient text-white shadow-sm'
+            : 'topic-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        });
+      });
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMessage').value.trim();
+      if (!name || !email || !msg) return;
+
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      document.getElementById('contactSuccessMeta').textContent = `Thanks ${name}! Your "${selectedTopic}" inquiry from ${email} is ready. You can also click "Open Email App" to dispatch directly.`;
+      showToast(`Message sent! Thanks, ${name}.`);
+      e.target.reset();
+    });
+
+    document.getElementById('mailtoDirectBtn').addEventListener('click', () => {
+      const name = document.getElementById('senderName').value.trim() || 'Visitor';
+      const msg = document.getElementById('senderMessage').value.trim() || 'Hi Kushagra, I came across your interactive portfolio and would love to connect!';
+      const subject = encodeURIComponent(`[Portfolio] ${selectedTopic} — from ${name}`);
+      const body = encodeURIComponent(msg);
+      window.location.href = `mailto:jainkushagra279@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    /* =========================================================================
+       10. COMMAND PALETTE (Ctrl+K / Cmd+K) & MODALS
+       ========================================================================= */
+    const cmdModal = document.getElementById('cmdModal');
+    const cmdSearchInput = document.getElementById('cmdSearchInput');
+    const cmdResults = document.getElementById('cmdResults');
+    const resumeModal = document.getElementById('resumeModal');
+
+    const cmdActions = [
+      { label: 'Go to Home & Terminal', icon: 'fa-house', run: () => location.hash = '#home' },
+      { label: 'Explore Interactive Skill Matrix', icon: 'fa-microchip', run: () => location.hash = '#skills' },
+      { label: 'View Experience & Plannygo Timeline', icon: 'fa-rocket', run: () => location.hash = '#experience' },
+      { label: 'Try Live Online Voting System Demo', icon: 'fa-flask', run: () => location.hash = '#projects' },
+      { label: 'Browse Achievements & Certifications', icon: 'fa-award', run: () => location.hash = '#achievements' },
+      { label: 'Jump to Contact Section', icon: 'fa-paper-plane', run: () => location.hash = '#contact' },
+      { label: 'Toggle Dark / Light Mode', icon: 'fa-circle-half-stroke', run: () => toggleTheme() },
+      { label: 'Switch Accent: Cyber Violet', icon: 'fa-palette', run: () => applyAccent('cyber') },
+      { label: 'Switch Accent: Sunset Coral', icon: 'fa-palette', run: () => applyAccent('sunset') },
+      { label: 'Switch Accent: Emerald Aurora', icon: 'fa-palette', run: () => applyAccent('emerald') },
+      { label: 'Open Printable Resume Snapshot', icon: 'fa-file-lines', run: () => resumeModal.classList.remove('hidden') },
+      { label: 'Copy Email (jainkushagra279@gmail.com)', icon: 'fa-copy', run: () => copyText('jainkushagra279@gmail.com', 'Email') },
+      { label: 'Copy Phone (+91 8764164184)', icon: 'fa-phone', run: () => copyText('+91 8764164184', 'Phone number') }
+    ];
+
+    function renderCmdResults(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = cmdActions.filter((a) => a.label.toLowerCase().includes(q));
+      cmdResults.innerHTML = filtered.map((a, idx) => `
+        <button type="button" data-cmd-idx="${idx}" class="cmd-item w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-violet-500 hover:text-white transition-colors">
+          <i class="fa-solid ${a.icon} w-4 text-center opacity-80"></i>
+          <span>${a.label}</span>
+        </button>
+      `).join('');
+
+      cmdResults.querySelectorAll('.cmd-item').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          filtered[idx].run();
+          closeCmdModal();
+        });
+      });
+    }
+
+    function openCmdModal() {
+      cmdModal.classList.remove('hidden');
+      cmdSearchInput.value = '';
+      renderCmdResults('');
+      setTimeout(() => cmdSearchInput.focus(), 50);
+    }
+
+    function closeCmdModal() {
+      cmdModal.classList.add('hidden');
+    }
+
+    document.getElementById('cmdOpenBtn').addEventListener('click', openCmdModal);
+    document.getElementById('footerCmdBtn').addEventListener('click', openCmdModal);
+    document.getElementById('cmdCloseBtn').addEventListener('click', closeCmdModal);
+    cmdSearchInput.addEventListener('input', (e) => renderCmdResults(e.target.value));
+    cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmdModal(); });
+
+    // Resume Snapshot Modal
+    const openResume = () => resumeModal.classList.remove('hidden');
+    const closeResume = () => resumeModal.classList.add('hidden');
+    document.getElementById('openResumeBtn').addEventListener('click', openResume);
+    document.getElementById('mobileResumeBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      openResume();
+    });
+    document.getElementById('closeResumeBtn').addEventListener('click', closeResume);
+    resumeModal.addEventListener('click', (e) => { if (e.target === resumeModal) closeResume(); });
+
+    // Global Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdModal.classList.contains('hidden') ? openCmdModal() : closeCmdModal();
+      } else if (e.key === 'Escape') {
+        closeCmdModal();
+        closeResume();
+      }
+    });
+
+    /* =========================================================================
+       11. MOBILE MENU, SCROLL PROGRESS, COUNTERS & REVEAL OBSERVER
+       ========================================================================= */
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Animated Counters
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach((el) => {
+        const target = Number(el.getAttribute('data-target'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.floor(eased * target);
+          el.textContent = value.toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Intersection Observer for Reveal Animations & Active Nav Links
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Boot everything on load
+    window.onload = function () {
+      tickTypewriter();
+      resizeCanvas();
+      animateCanvas();
+      animateCounters();
+      renderSkills();
+      updateSkillInspector(skillsData[0]);
+      renderVotingSandbox();
+      renderAchievements('all');
+    };
+  </script>
+</body>
+</html>
